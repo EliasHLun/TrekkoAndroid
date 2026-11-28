@@ -1,4 +1,4 @@
-package mx.trekko.app.navigation
+package mx.trekko.app.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,7 +8,7 @@ import kotlinx.coroutines.launch
 import mx.trekko.app.data.repository.AuthRepository
 
 @HiltViewModel
-class DemoAuthViewModel @Inject constructor(
+class ProfileViewModel @Inject constructor(
     private val authRepository: AuthRepository
 ) : ViewModel() {
 

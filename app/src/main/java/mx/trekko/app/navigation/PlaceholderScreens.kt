@@ -19,7 +19,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import mx.trekko.app.common.Formatters
 import mx.trekko.app.data.fake.DemoData
 
@@ -177,29 +176,6 @@ fun ItinerariesPlaceholderScreen(
         Button(onClick = onGenerate, modifier = Modifier.fillMaxWidth()) {
             Text("Generar itinerario")
         }
-    }
-}
-
-@Composable
-fun ProfilePlaceholderScreen(
-    session: SessionState.LoggedIn,
-    viewModel: DemoAuthViewModel = hiltViewModel()
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text("Perfil", style = MaterialTheme.typography.headlineSmall)
-        Text(session.nombre, style = MaterialTheme.typography.titleLarge)
-        Text(session.correo)
-        Text("Modo: Explorador")
-        Spacer(Modifier.height(16.dp))
-        Button(onClick = viewModel::logout, modifier = Modifier.fillMaxWidth()) {
-            Text("Cerrar sesión")
-        }
-        Text("En construcción", style = MaterialTheme.typography.labelSmall)
     }
 }
 

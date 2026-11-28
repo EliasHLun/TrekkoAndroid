@@ -24,6 +24,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import mx.trekko.app.auth.ProfileScreen
 
 private val topLevelRoutes: Set<NavKey> = setOf(
     HomeRoute,
@@ -136,7 +137,7 @@ fun MainNavHost(session: SessionState.LoggedIn) {
                     )
                 }
                 entry<ProfileRoute> {
-                    ProfilePlaceholderScreen(session = session)
+                    ProfileScreen(session = session)
                 }
                 entry<MapRoute> {
                     MapPlaceholderScreen(onBack = { backStack.removeLastOrNull() })
