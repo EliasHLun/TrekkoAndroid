@@ -24,57 +24,6 @@ import mx.trekko.app.common.Formatters
 import mx.trekko.app.data.fake.DemoData
 
 @Composable
-fun LoginPlaceholderScreen(
-    onRegisterClick: () -> Unit,
-    viewModel: DemoAuthViewModel = hiltViewModel()
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text("Trekko", style = MaterialTheme.typography.headlineLarge)
-        Text("En construcción", style = MaterialTheme.typography.bodyMedium)
-        Spacer(Modifier.height(24.dp))
-        Button(
-            onClick = viewModel::loginDemo,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Entrar en modo demo")
-        }
-        TextButton(onClick = onRegisterClick) {
-            Text("Ir a registro")
-        }
-        Spacer(Modifier.height(24.dp))
-        Text(
-            "Cuenta local: demo@trekko.mx / trekko123",
-            style = MaterialTheme.typography.labelSmall
-        )
-    }
-}
-
-@Composable
-fun RegisterPlaceholderScreen(onLoginClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text("Registro", style = MaterialTheme.typography.headlineSmall)
-        Text("En construcción")
-        Spacer(Modifier.height(24.dp))
-        Button(
-            onClick = onLoginClick,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Volver a login")
-        }
-    }
-}
-
-@Composable
 fun HomePlaceholderScreen(
     session: SessionState.LoggedIn,
     onCatalog: () -> Unit,

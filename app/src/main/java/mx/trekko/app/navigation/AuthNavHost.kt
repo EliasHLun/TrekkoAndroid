@@ -6,6 +6,8 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import mx.trekko.app.auth.LoginScreen
+import mx.trekko.app.auth.RegisterScreen
 
 @Composable
 fun AuthNavHost() {
@@ -20,12 +22,12 @@ fun AuthNavHost() {
         ),
         entryProvider = entryProvider {
             entry<LoginRoute> {
-                LoginPlaceholderScreen(
+                LoginScreen(
                     onRegisterClick = { backStack.add(RegisterRoute) }
                 )
             }
             entry<RegisterRoute> {
-                RegisterPlaceholderScreen(
+                RegisterScreen(
                     onLoginClick = { backStack.removeLastOrNull() }
                 )
             }
