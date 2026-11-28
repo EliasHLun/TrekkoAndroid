@@ -4,16 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.getValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import mx.trekko.app.common.theme.BaselineTheme
+import mx.trekko.app.navigation.SessionViewModel
+import mx.trekko.app.navigation.TrekkoAppRoot
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -22,23 +19,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             BaselineTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    TrekkoPlaceholder()
-                }
+                val sessionViewModel: SessionViewModel = hiltViewModel()
+                val sessionState by sessionViewModel.state.collectAsStateWithLifecycle()
+                TrekkoAppRoot(sessionState = sessionState)
             }
         }
-    }
-}
-
-@Composable
-private fun TrekkoPlaceholder() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = "Trekko",
-            style = MaterialTheme.typography.headlineLarge
-        )
     }
 }
