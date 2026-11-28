@@ -1,4 +1,4 @@
-package com.example.trekkoandoid
+package mx.trekko.app
 
 import org.junit.Test
 

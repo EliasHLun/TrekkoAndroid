@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TrekkoAndoid"
+rootProject.name = "Trekko"
 include(":app")
