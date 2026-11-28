@@ -96,9 +96,9 @@ Commits pequeños y frecuentes con mensajes claros:
 ## 5. Equipo y responsabilidades
 
 | Integrante | Nombre | No. Ctrl. | Rol | Carpetas propias | Suplente |
-|---|-----|-|-------------------|---|---|---|
-| 1 | Suarez Licea Jesus | 24150047             | Líder Android: proyecto base, sesión, navegación e integración | `navigation/`, `auth/`, `di/`, `MainActivity` | 5 |
-| 2 | Jiménez Saldivar Edgar Miguel | 23151211             | Catálogo: directorio, filtros, ficha de lugar, contacto, mapa | `feature/catalog/`, `feature/map/` | 3 |
-| 3 | Luna Hernández Jonathan Elías | 21151088             | Itinerarios y modo sin conexión (Room) | `feature/itineraries/`, `data/local/` | 2 |
-| 4 | Garcia Castorena Jose Guadalupe | 24150042             | Firebase: configuración, datos de prueba y reglas | `firebase/`, `scripts/seed/` | 1 |
-| 5 | Almonaci Miranda Harold Isai | 24150239             | Diseño, Inicio, Perfil, pruebas y entrega | `ui/`, `feature/home/`, `feature/profile/`, `docs/` | 1 |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| 1 | Suarez Licea Jesus | 24150047 | Líder Android: proyecto base, sesión, navegación e integración | `navigation/`, `auth/`, `di/`, `MainActivity` | 5 |
+| 2 | Jiménez Saldivar Edgar Miguel | 23151211 | Catálogo: directorio, filtros, ficha de lugar, contacto, mapa | `feature/catalog/`, `feature/map/` | 3 |
+| 3 | Luna Hernández Jonathan Elías | 21151088 | Itinerarios y modo sin conexión (Room) | `feature/itineraries/`, `data/local/` | 2 |
+| 4 | Garcia Castorena Jose Guadalupe | 24150042 | Firebase: configuración, datos de prueba y reglas | `firebase/`, `scripts/seed/` | 1 |
+| 5 | Almonaci Miranda Harold Isai | 24150239 | Diseño, Inicio, Perfil, pruebas y entrega | `ui/`, `feature/home/`, `feature/profile/`, `docs/` | 1 |
