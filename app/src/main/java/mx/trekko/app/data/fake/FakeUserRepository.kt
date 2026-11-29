@@ -30,7 +30,8 @@ class FakeUserRepository @Inject constructor() : UserRepository {
                         nombre = nombre,
                         correo = correo,
                         modo = "explorador",
-                        fechaCreacion = System.currentTimeMillis()
+                        fechaCreacion = System.currentTimeMillis(),
+                        fechaActualizacion = System.currentTimeMillis()
                     )
                     )
             }

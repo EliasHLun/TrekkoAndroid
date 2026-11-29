@@ -7,19 +7,19 @@ import mx.trekko.app.data.model.Poi
 object DemoData {
 
     val municipalities = listOf(
-        Municipality("ags", "Aguascalientes", 21.8853, -102.2916),
-        Municipality("cal", "Calvillo", 21.8469, -102.7186),
-        Municipality("asientos", "Real de Asientos", 22.2386, -102.0903),
-        Municipality("sjg", "San José de Gracia", 22.1500, -102.4167),
-        Municipality("pab", "Pabellón de Hidalgo", 22.1833, -102.3333)
+        Municipality("ags", "Aguascalientes", 21.8853, -102.2916, "Aguascalientes", true, 1),
+        Municipality("cal", "Calvillo", 21.8469, -102.7186, "Aguascalientes", true, 2),
+        Municipality("asientos", "Real de Asientos", 22.2386, -102.0903, "Aguascalientes", true, 3),
+        Municipality("sjg", "San José de Gracia", 22.1500, -102.4167, "Aguascalientes", true, 4),
+        Municipality("pab", "Pabellón de Hidalgo", 22.1833, -102.3333, "Aguascalientes", true, 5)
     )
 
     val categories = listOf(
-        Category("gastronomia", "Gastronomía", "restaurant"),
-        Category("cultura", "Cultura", "museum"),
-        Category("aventura", "Aventura", "hiking"),
-        Category("artesania", "Artesanía", "palette"),
-        Category("hospedaje", "Hospedaje", "hotel")
+        Category("naturaleza", "Naturaleza", "forest", 1, true),
+        Category("aventura", "Aventura", "hiking", 2, true),
+        Category("cultura", "Cultura", "museum", 3, true),
+        Category("gastronomia", "Gastronomía", "restaurant", 4, true),
+        Category("hospedaje", "Hospedaje", "hotel", 5, true)
     )
 
     val pois = listOf(
@@ -90,10 +90,17 @@ object DemoData {
             "Mar a dom 8:00–17:00", 40.0, 120, "4491234577", "524491234577"
         ),
         poi(
-            "poi-artesanias-sierra", "Artesanías de la Sierra", "artesania", "sjg",
+            "poi-artesanias-sierra", "Artesanías de la Sierra", "cultura", "sjg",
             "Textiles, madera y piezas hechas por artesanos locales.",
             "Centro de San José de Gracia", 22.1500, -102.4167,
             "Lun a sáb 9:00–18:00", 200.0, 60, "4491234578", "524491234578"
+        ),
+        poi(
+            "poi-cabanas-sierra", "Cabañas Sierra Escondida", "hospedaje", "sjg",
+            "Cabañas equipadas entre los bosques de la sierra, con vista al valle y acceso a senderos.",
+            "Camino a la Sierra, San José de Gracia", 22.1550, -102.4100,
+            "Recepción 8:00–20:00", 1500.0, 0, "4491234590", "524491234590",
+            unidadCosto = "/ noche", calificacion = 4.6
         ),
         poi(
             "poi-hacienda-pabellon", "Hacienda de Pabellón", "cultura", "pab",
@@ -129,7 +136,12 @@ private fun poi(
     costo: Double,
     duracion: Int,
     telefono: String,
-    whatsapp: String
+    whatsapp: String,
+    unidadCosto: String = if (costo == 0.0) "Gratis" else "promedio",
+    calificacion: Double = 4.5,
+    autorNombre: String = "Trekko",
+    autorHandle: String = "@trekko",
+    destacado: Boolean = false
 ): Poi = Poi(
     id = id,
     nombre = nombre,
@@ -141,9 +153,14 @@ private fun poi(
     longitud = lng,
     horario = horario,
     costo = costo,
+    unidadCosto = unidadCosto,
     duracionEstimadaMin = duracion,
     telefono = telefono,
     whatsapp = whatsapp,
     fotos = emptyList(),
-    publicado = true
+    calificacion = calificacion,
+    autorNombre = autorNombre,
+    autorHandle = autorHandle,
+    publicado = true,
+    destacado = destacado
 )

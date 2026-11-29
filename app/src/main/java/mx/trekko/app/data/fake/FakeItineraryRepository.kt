@@ -22,9 +22,16 @@ class FakeItineraryRepository @Inject constructor() : ItineraryRepository {
         val stops = candidates.take(4).mapIndexed { index, poi ->
             ItineraryStop(
                 poiId = poi.id,
+                dia = 1,
                 orden = index + 1,
+                horaInicio = listOf("09:00", "11:00", "14:00", "16:00")[index],
+                duracionMin = poi.duracionEstimadaMin,
                 costo = poi.costo,
-                duracionMin = poi.duracionEstimadaMin
+                poiNombre = poi.nombre,
+                poiDescripcion = poi.descripcion,
+                poiFoto = poi.fotos.firstOrNull().orEmpty(),
+                latitud = poi.latitud,
+                longitud = poi.longitud
             )
         }
 
@@ -33,13 +40,18 @@ class FakeItineraryRepository @Inject constructor() : ItineraryRepository {
             Itinerary(
                 id = "demo-$now",
                 userId = request.userId,
+                titulo = "Itinerario demo",
+                descripcion = "Itinerario generado con datos de demostración.",
                 municipioId = request.municipioId,
                 fecha = request.fecha,
+                dias = 1,
                 presupuesto = request.presupuesto,
                 intereses = request.intereses,
                 paradas = stops,
                 costoTotal = stops.sumOf { it.costo },
                 duracionTotalMin = stops.sumOf { it.duracionMin },
+                origen = "generado",
+                offlinePackStatus = "no_descargado",
                 creadoEn = now,
                 actualizadoEn = now
             )

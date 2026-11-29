@@ -18,6 +18,16 @@ Reglas:
 - Una entrada por tarea terminada, no por cada commit.
 - Si algo queda a medias, dilo explícitamente.
 
+## Equipo
+
+| Integrante | Nombre | No. Ctrl. | Rol |
+| :---: | :--- | :---: | :--- |
+| 1 | Suarez Licea Jesus | 24150047 | Líder Android: proyecto base, sesión, navegación e integración |
+| 2 | Jiménez Saldivar Edgar Miguel | 23151211 | Catálogo: directorio, filtros, ficha de lugar, contacto, mapa |
+| 3 | Luna Hernández Jonathan Elías | 21151088 | Itinerarios y modo sin conexión (Room) |
+| 4 | Garcia Castorena Jose Guadalupe | 24150042 | Firebase: configuración, datos de prueba y reglas |
+| 5 | Almonaci Miranda Harold Isai | 24150239 | Diseño, Inicio, Cuenta, pruebas y entrega |
+
 
 ## Resumen del sprint
 
@@ -27,7 +37,7 @@ Reglas:
 | 2 | Catálogo, filtros, ficha y mapa | Sin avances registrados | — |
 | 3 | Itinerarios y modo sin conexión | Sin avances registrados | — |
 | 4 | Firebase, reglas y seed | Sin avances registrados | — |
-| 5 | Diseño, Inicio, Perfil, pruebas y docs | Sin avances registrados | — |
+| 5 | Diseño, Inicio, Cuenta, pruebas y docs | Sin avances registrados | — |
 
 ---
 
@@ -58,7 +68,7 @@ Reglas:
    - Interfaces `AuthRepository`, `UserRepository`, `CatalogRepository` e `ItineraryRepository`.
 
 4. **Datos demo y fakes**
-   - 5 municipios, 5 categorías y 15 POIs (3 por municipio).
+   - 5 municipios, 5 categorías y 16 POIs, incluido un hospedaje con `categoriaId = "hospedaje"`.
    - `FakeCatalogRepository`, `FakeItineraryRepository` y `FakeUserRepository`.
 
 5. **Autenticación local**
@@ -80,7 +90,7 @@ Reglas:
 
 8. **Pantallas reales de la entrega**
    - Login y registro con validaciones, errores, loading y mostrar/ocultar contraseña.
-   - Perfil real con nombre, correo y cierre de sesión con confirmación.
+   - Cuenta real (`ProfileRoute`) con nombre, correo y cierre de sesión con confirmación.
 
 9. **QA y APK**
    - Build limpio y pruebas unitarias en verde.
@@ -89,7 +99,7 @@ Reglas:
    - APK: `app/build/outputs/apk/debug/app-debug.apk`.
 
 10. **Documentación**
-    - README, contratos, rutas, estado, pendientes, bitácora y workflow de CI preparados en la carpeta de borrador para revisión.
+    - README, contratos, rutas, estado, pendientes, bitácora y workflow de CI integrados en `docs/` y `.github/`.
 
 
 #### Notas
@@ -123,11 +133,11 @@ Sin avances registrados.
 
 **Siguiente foco:** `google-services.json`, reglas, índices, seed y colecciones descritas en el README.
 
-## Integrante 5 — Diseño, Inicio, Perfil y QA
+## Integrante 5 — Diseño, Inicio, Cuenta y QA
 
 Sin avances registrados.
 
-**Siguiente foco:** tema final, pantallas de Inicio y Perfil editables, componentes compartidos y matriz de QA ampliada.
+**Siguiente foco:** tema final, pantallas de Inicio y Cuenta editables, componentes compartidos y matriz de QA ampliada.
 
 ---
 
@@ -142,5 +152,4 @@ Sin avances registrados.
 | Fecha | Integrante | Bloqueo | Qué se necesita |
 |---|---|---|---|
 | — | 4 | Firebase aún no conectado | Proyecto Firebase, `google-services.json` y reglas |
-| — | 2, 3 | Repositorios reales pendientes | Contratos ya disponibles; implementaciones de cada dueño |
 

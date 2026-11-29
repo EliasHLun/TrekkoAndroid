@@ -35,7 +35,7 @@ fun ProfileScreen(
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Perfil", style = MaterialTheme.typography.headlineSmall)
+        Text("Cuenta", style = MaterialTheme.typography.headlineSmall)
 
         Text(session.nombre, style = MaterialTheme.typography.titleLarge)
         Text(session.correo, style = MaterialTheme.typography.bodyMedium)
@@ -51,7 +51,7 @@ fun ProfileScreen(
         }
 
         Text(
-            "La edición de perfil estará disponible más adelante.",
+            "La edición de la cuenta estará disponible más adelante.",
             style = MaterialTheme.typography.labelSmall
         )
     }

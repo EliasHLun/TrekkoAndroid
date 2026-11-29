@@ -45,7 +45,7 @@ fun HomePlaceholderScreen(
             Text("Mis itinerarios")
         }
         OutlinedButton(onClick = onProfile, modifier = Modifier.fillMaxWidth()) {
-            Text("Perfil")
+            Text("Cuenta")
         }
     }
 }

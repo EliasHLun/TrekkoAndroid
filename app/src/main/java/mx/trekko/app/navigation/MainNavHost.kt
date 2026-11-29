@@ -41,7 +41,7 @@ private enum class TopLevelDestination(
     HOME(HomeRoute, "Inicio", Icons.Default.Home),
     CATALOG(CatalogRoute, "Directorio", Icons.AutoMirrored.Filled.List),
     ITINERARIES(ItinerariesRoute, "Itinerarios", Icons.Default.Star),
-    PROFILE(ProfileRoute, "Perfil", Icons.Default.Person)
+    PROFILE(ProfileRoute, "Cuenta", Icons.Default.Person)
 }
 
 @Composable
