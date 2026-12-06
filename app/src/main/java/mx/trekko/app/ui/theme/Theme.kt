@@ -1,6 +1,5 @@
 package mx.trekko.app.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -9,35 +8,63 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val TrekkoLightColorScheme = lightColorScheme(
+    primary = AzulProfundo,
+    onPrimary = Color.White,
+    primaryContainer = ContenedorPrimarioClaro,
+    onPrimaryContainer = AzulProfundo,
+    secondary = VerdeAventuraAccesible,
+    onSecondary = Color.White,
+    secondaryContainer = ContenedorSecundarioClaro,
+    onSecondaryContainer = AzulProfundo,
+    tertiary = TerracotaOscuro,
+    onTertiary = Color.White,
+    tertiaryContainer = ContenedorTerciarioClaro,
+    onTertiaryContainer = TextoPrincipalClaro,
+    background = BlancoHueso,
+    onBackground = TextoPrincipalClaro,
+    surface = SuperficieClara,
+    onSurface = TextoPrincipalClaro,
+    surfaceVariant = SuperficieVarianteClara,
+    onSurfaceVariant = TextoSecundarioClaro,
+    outline = BordeClaro,
+    error = ErrorRojo,
+    onError = Color.White,
+    errorContainer = ErrorContenedorClaro,
+    onErrorContainer = ErrorRojo
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val TrekkoDarkColorScheme = darkColorScheme(
+    primary = VerdeAventura,
+    onPrimary = Color(0xFF002114),
+    primaryContainer = AzulProfundoClaro,
+    onPrimaryContainer = TextoPrincipalOscuro,
+    secondary = Terracota,
+    onSecondary = Color(0xFF2E1600),
+    secondaryContainer = SuperficieVarianteOscura,
+    onSecondaryContainer = TextoPrincipalOscuro,
+    tertiary = Terracota,
+    onTertiary = Color(0xFF2E1600),
+    background = FondoOscuro,
+    onBackground = TextoPrincipalOscuro,
+    surface = SuperficieOscura,
+    onSurface = TextoPrincipalOscuro,
+    surfaceVariant = SuperficieVarianteOscura,
+    onSurfaceVariant = TextoSecundarioOscuro,
+    outline = BordeOscuro,
+    error = ErrorOscuro,
+    onError = Color(0xFF601410),
+    errorContainer = ErrorContenedorOscuro,
+    onErrorContainer = ErrorOscuro
 )
 
 @Composable
 fun TrekkoTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -46,13 +73,14 @@ fun TrekkoTheme(
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+        darkTheme -> TrekkoDarkColorScheme
+        else -> TrekkoLightColorScheme
     }
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = TrekkoTypography,
+        shapes = TrekkoShapes,
         content = content
     )
 }
