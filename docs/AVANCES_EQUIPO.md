@@ -37,7 +37,7 @@ Reglas:
 | 2 | Catálogo, filtros, ficha y mapa | Sin avances registrados | — |
 | 3 | Itinerarios y modo sin conexión | Sin avances registrados | — |
 | 4 | Firebase, reglas y seed | Sin avances registrados | — |
-| 5 | Diseño, Inicio, Cuenta, pruebas y docs | Sin avances registrados | — |
+| 5 | Diseño, Inicio, Cuenta, pruebas y docs | **En revisión (PR listo)** | 2026-12-06 |
 
 ---
 
@@ -134,11 +134,12 @@ Sin avances registrados.
 **Siguiente foco:** `google-services.json`, reglas, índices, seed y colecciones descritas en el README.
 
 ## Integrante 5 — Diseño, Inicio, Cuenta y QA
+### 2026-12-06 — Tema oficial, pantallas Inicio y Cuenta, pruebas unitarias y QA
 
-Sin avances registrados.
-
-**Siguiente foco:** tema final, pantallas de Inicio y Cuenta editables, componentes compartidos y matriz de QA ampliada.
-
+- **Rama:** `feature/i5-ui-inicio`
+- **Qué se hizo:** Se implementó el tema oficial Material 3 en modo claro/oscuro (`ui/theme/`), componentes reutilizables accesibles (`ui/components/`), la pantalla de Inicio con buscador, chips de municipio/categoría, destacados, rutas y hospedajes (`feature/home/`), la pantalla de Cuenta con guardados, manejo de elementos no disponibles y edición de nombre (`feature/profile/`), 7 pruebas unitarias nuevas y matriz de QA con notas de integración (`docs/QA_Y_ENTREGA_I5.md`).
+- **Archivos principales:** `ui/theme/*`, `ui/components/*`, `feature/home/*`, `feature/profile/*`, `test/.../HomeViewModelTest.kt`, `test/.../AccountViewModelTest.kt`, `docs/QA_Y_ENTREGA_I5.md`.
+- **Pendientes:** Conexión en `MainActivity.kt` y `MainNavHost.kt` por Integrante 1, persistencia remota de `savedIds`/nombre al conectar Firebase (Integrante 4) y ejecución de encuesta SUS con la app integrada.
 ---
 
 ## Bitácora cronológica
@@ -146,6 +147,7 @@ Sin avances registrados.
 | Fecha | Integrante | Avance |
 |---|---|---|
 | 2026-11-28 | 1 | Base local completa: Gradle, auth, Nav3 |
+| 2026-12-06 | 5 | Tema oficial, Inicio, Cuenta editable, pruebas unitarias y QA |
 
 ## Bloqueos abiertos
 
